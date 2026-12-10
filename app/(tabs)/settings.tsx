@@ -35,6 +35,7 @@ export default function SettingsScreen() {
   const [exportEnd, setExportEnd] = useState('');
   const [includeSummary, setIncludeSummary] = useState(true);
   const [includeChat, setIncludeChat] = useState(false);
+  const [exportFormat, setExportFormat] = useState<'csv' | 'txt'>('csv');
 
   const refresh = useCallback(async () => {
     setCategories(await getCategories(db));
@@ -136,7 +137,7 @@ export default function SettingsScreen() {
         const summary = await getDailySummary(db, date);
         if (summary) summaries.push(summary);
       }
-      await exportHourLog('csv', entries, summaries, chats, includeSummary, includeChat);
+      await exportHourLog(exportFormat, entries, summaries, chats, includeSummary, includeChat);
     } catch (error) {
       Alert.alert('Could not export', error instanceof Error ? error.message : 'Please try again.');
     }
@@ -184,7 +185,7 @@ export default function SettingsScreen() {
             {ai.provider !== 'gemini' ? <><Text style={styles.fieldLabel}>{ai.provider === 'pocketpal' ? 'PocketPal port' : 'Base URL'}</Text>{ai.provider === 'pocketpal'
               ? <TextInput value={String(ai.pocketPort)} onChangeText={(value) => setAi({ ...ai, pocketPort: Number(value) || 8080 })} keyboardType="number-pad" style={styles.input} />
               : <TextInput value={ai.baseUrl} onChangeText={(value) => setAi({ ...ai, baseUrl: value })} placeholder="http://192.168.1.20:11434/v1" autoCapitalize="none" style={styles.input} />}</> : null}
-            {ai.provider !== 'none' ? <><Text style={styles.fieldLabel}>API key (stored securely)</Text><TextInput value={apiKey} onChangeText={setApiKeyValue} secureTextEntry placeholder="Optional" style={styles.input} /></> : null}
+            <Text style={styles.fieldLabel}>API key (stored securely)</Text><TextInput value={apiKey} onChangeText={setApiKeyValue} secureTextEntry placeholder="Optional" style={styles.input} />
             {ai.provider === 'gemini' ? <Text style={styles.warning}>Your activity data will be sent to Google when you use Gemini.</Text> : ai.provider !== 'ollama' ? <Text style={styles.warning}>Your activity data may be sent to the configured server.</Text> : null}
             <Text style={styles.fieldLabel}>Model</Text>
             {models.length ? <ScrollView horizontal style={styles.modelList}>{models.map((model) => <Pressable key={model} onPress={() => setAi({ ...ai, model })} style={[styles.providerChip, ai.model === model && styles.providerChipActive]}><Text style={styles.providerText}>{model}</Text></Pressable>)}</ScrollView> : null}
@@ -204,7 +205,11 @@ export default function SettingsScreen() {
           <View style={styles.inline}><TextInput value={exportStart} onChangeText={setExportStart} placeholder="Start" style={styles.shortInputWide} /><Text style={styles.toText}>to</Text><TextInput value={exportEnd} onChangeText={setExportEnd} placeholder="End" style={styles.shortInputWide} /></View>
           <View style={styles.switchRow}><Text style={styles.switchTitle}>Include AI summaries</Text><Switch value={includeSummary} onValueChange={setIncludeSummary} /></View>
           <View style={styles.switchRow}><Text style={styles.switchTitle}>Include chat history</Text><Switch value={includeChat} onValueChange={setIncludeChat} /></View>
-          <Pressable onPress={() => void exportData()} style={styles.saveButton}><Text style={styles.saveText}>Export CSV</Text></Pressable>
+          <View style={styles.inline}>
+            <Pressable onPress={() => setExportFormat('csv')} style={[styles.providerChip, exportFormat === 'csv' && styles.providerChipActive]}><Text style={[styles.providerText, exportFormat === 'csv' && styles.providerTextActive]}>CSV</Text></Pressable>
+            <Pressable onPress={() => setExportFormat('txt')} style={[styles.providerChip, exportFormat === 'txt' && styles.providerChipActive]}><Text style={[styles.providerText, exportFormat === 'txt' && styles.providerTextActive]}>TXT</Text></Pressable>
+          </View>
+          <Pressable onPress={() => void exportData()} style={styles.saveButton}><Text style={styles.saveText}>Export {exportFormat.toUpperCase()}</Text></Pressable>
         </View>
       </ScrollView>
 

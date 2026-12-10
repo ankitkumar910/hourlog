@@ -16,7 +16,6 @@ export default function ChatScreen() {
   const [loading, setLoading] = useState(false);
   const [streamText, setStreamText] = useState('');
   const abortRef = useRef<AbortController | null>(null);
-  const scrollRef = useRef<ScrollView>(null);
 
   const refresh = useCallback(async () => {
     setMessages(await getChatMessages(db, 40));
@@ -98,7 +97,7 @@ export default function ChatScreen() {
           ))}
         </View>
       ) : null}
-      <ScrollView ref={scrollRef} style={styles.messages} contentContainerStyle={{ paddingBottom: 12 }} onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: true })}>
+      <ScrollView style={styles.messages} contentContainerStyle={{ paddingBottom: 12 }}>
         {messages.map((message) => (
           <View key={message.id} style={[styles.bubble, message.role === 'user' ? styles.userBubble : styles.assistantBubble]}>
             <Text style={[styles.bubbleText, message.role === 'user' && styles.userBubbleText]}>{message.content}</Text>

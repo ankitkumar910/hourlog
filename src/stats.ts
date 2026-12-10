@@ -33,9 +33,10 @@ export function startDateForRange(days: number, today: Date = new Date()): strin
 
 export function calculateStats(entries: HourEntry[], startDate: string, endDate: string): Stats {
   const activeEntries = entries.filter((entry) => entry.date >= startDate && entry.date <= endDate);
+  const recordedEntries = activeEntries.filter((entry) => entry.categoryId !== 'no_response');
   const categoryMap = new Map<string, { name: string; emoji: string; color: string; hours: number }>();
 
-  for (const entry of activeEntries) {
+  for (const entry of recordedEntries) {
     const current = categoryMap.get(entry.categoryId) ?? {
       name: entry.categoryName,
       emoji: entry.emoji,
@@ -46,7 +47,7 @@ export function calculateStats(entries: HourEntry[], startDate: string, endDate:
     categoryMap.set(entry.categoryId, current);
   }
 
-  const trackedHours = activeEntries.length;
+  const trackedHours = recordedEntries.length;
   const categoryTotals: CategoryTotal[] = Array.from(categoryMap.entries()).map(([categoryId, value]) => ({
     categoryId,
     name: value.name,
@@ -59,7 +60,7 @@ export function calculateStats(entries: HourEntry[], startDate: string, endDate:
   const hourPatterns: Stats['hourPatterns'] = [];
   for (let hour = 0; hour < 24; hour += 1) {
     const counts = new Map<string, { categoryName: string; count: number }>();
-    for (const entry of activeEntries.filter((item) => item.hour === hour)) {
+    for (const entry of recordedEntries.filter((item) => item.hour === hour)) {
       const current = counts.get(entry.categoryId) ?? { categoryName: entry.categoryName, count: 0 };
       current.count += 1;
       counts.set(entry.categoryId, current);
@@ -70,7 +71,7 @@ export function calculateStats(entries: HourEntry[], startDate: string, endDate:
 
   let weekdayHours = 0;
   let weekendHours = 0;
-  for (const entry of activeEntries) {
+  for (const entry of recordedEntries) {
     const day = new Date(`${entry.date}T12:00:00`).getDay();
     if (day === 0 || day === 6) weekendHours += 1;
     else weekdayHours += 1;

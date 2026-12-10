@@ -191,6 +191,7 @@ const styles = StyleSheet.create({
   statDivider: { width: 1, height: 38, backgroundColor: '#E8EAF0' },
   progressTrack: { height: 7, backgroundColor: '#EEEFFD', borderRadius: 8, width: '100%', marginTop: 16, overflow: 'hidden' },
   progressFill: { height: 7, backgroundColor: '#6C63FF', borderRadius: 8 }, progressCaption: { color: '#737C8D', fontSize: 11, marginTop: 7 },
+  summaryTextCard: { backgroundColor: '#F0F0FF', borderRadius: 18, padding: 16, marginTop: 12 }, summaryEyebrow: { color: '#6C63FF', fontSize: 10, letterSpacing: 1.2, fontWeight: '800' }, summaryText: { color: '#374151', lineHeight: 19, marginTop: 7 }, regenerateButton: { alignSelf: 'flex-start', marginTop: 10 }, regenerateText: { color: '#6C63FF', fontWeight: '700', fontSize: 12 },
   sectionHeader: { marginTop: 26, marginBottom: 12 }, sectionTitle: { color: '#18202D', fontSize: 19, fontWeight: '700' }, sectionHint: { color: '#858D9C', fontSize: 12, marginTop: 3 },
   loader: { margin: 18 },
   emptyCard: { backgroundColor: '#FFFFFF', padding: 20, borderRadius: 18, alignItems: 'center', marginBottom: 14 },

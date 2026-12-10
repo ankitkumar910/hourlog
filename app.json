@@ -13,13 +13,13 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WAKE_LOCK"
-      ],
-      "usesCleartextTraffic": true
+      ]
     },
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      ["expo-notifications", { "color": "#6C63FF" }]
+      ["expo-notifications", { "color": "#6C63FF" }],
+      "./plugins/withCleartextTraffic"
     ],
     "experiments": { "typedRoutes": true }
   }

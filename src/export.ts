@@ -19,7 +19,7 @@ export async function exportHourLog(
   let extension: 'csv' | 'txt';
 
   if (format === 'csv') {
-    const rows = [['date', 'hour', 'category', 'note']];
+    const rows: Array<Array<string | number>> = [['date', 'hour', 'category', 'note']];
     for (const entry of entries) rows.push([entry.date, entry.hour, entry.categoryName, entry.note]);
     content = rows.map((row) => row.map(csvCell).join(',')).join('\n');
     extension = 'csv';
