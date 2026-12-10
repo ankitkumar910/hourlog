@@ -7,9 +7,20 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "android": {
-      "package": "com.ankit.hourlog"
+      "package": "com.ankit.hourlog",
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.WAKE_LOCK"
+      ],
+      "usesCleartextTraffic": true
     },
-    "plugins": ["expo-router", "expo-sqlite"],
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      ["expo-notifications", { "color": "#6C63FF" }]
+    ],
     "experiments": { "typedRoutes": true }
   }
 }
