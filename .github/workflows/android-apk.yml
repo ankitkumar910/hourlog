@@ -30,5 +30,15 @@ jobs:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
 
+      - name: Verify EAS authentication
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::EXPO_TOKEN is missing or empty. Add an Expo access token under GitHub repository Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          eas whoami
+
       - name: Build Android preview APK
         run: eas build --platform android --profile preview --non-interactive --wait
